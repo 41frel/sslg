@@ -31,7 +31,7 @@
 
         <div class="officer-layout">
 
-            <!-- Main officer selections -->
+            <!-- Main officer buttons control -->
             <input type="radio" name="officer" id="pres" checked>
             <input type="radio" name="officer" id="vp">
             <input type="radio" name="officer" id="sec">
@@ -41,12 +41,16 @@
             <input type="radio" name="officer" id="po">
             <input type="radio" name="officer" id="rep">
 
-            <!-- VP selections -->
+            <!-- VP choice controls -->
             <input type="radio" name="vp-choice" id="vp-internal">
             <input type="radio" name="vp-choice" id="vp-external">
 
-            <!-- LEFT BOX: VP choices or representatives -->
+            <!-- LEFT BOX: officer photos, VP choices, or representative directory -->
             <div class="left-panel">
+
+                <div class="officer-photo pres-photo">
+                    <img src="images/president.jpg" alt="President">
+                </div>
 
                 <div class="vp-options">
                     <h3>VICE PRESIDENTS</h3>
@@ -54,138 +58,175 @@
                     <label for="vp-external">EXTERNAL VP</label>
                 </div>
 
+                <div class="officer-photo vp-internal-photo">
+                    <img src="images/internal-vp.jpg" alt="Internal Vice President">
+                </div>
+
+                <div class="officer-photo vp-external-photo">
+                    <img src="images/external-vp.jpg" alt="External Vice President">
+                </div>
+
+                <div class="officer-photo sec-photo">
+                    <img src="images/secretary.jpg" alt="Secretary">
+                </div>
+
+                <div class="officer-photo treas-photo">
+                    <img src="images/treasurer.jpg" alt="Treasurer">
+                </div>
+
+                <div class="officer-photo aud-photo">
+                    <img src="images/auditor.jpg" alt="Auditor">
+                </div>
+
+                <div class="officer-photo pio-photo">
+                    <img src="images/pio.jpg" alt="Public Information Officer">
+                </div>
+
+                <div class="officer-photo po-photo">
+                    <img src="images/peace-officer.jpg" alt="Peace Officer">
+                </div>
+
+                <!-- This directory replaces BOTH left and middle boxes when selected -->
                 <div class="representative-directory">
                     <h3>GRADE LEVEL REPRESENTATIVES</h3>
 
                     <div class="rep-grade">
                         <h4>GRADE 7</h4>
-                        <p>Grade 7 Representative 1</p>
-                        <p>Grade 7 Representative 2</p>
+                        <div class="rep-grid">
+                            <div class="rep-card">
+                                <img src="images/grade7-rep1.jpg" alt="Grade 7 Representative 1">
+                                <p>Grade 7 Representative 1</p>
+                            </div>
+                            <div class="rep-card">
+                                <img src="images/grade7-rep2.jpg" alt="Grade 7 Representative 2">
+                                <p>Grade 7 Representative 2</p>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="rep-grade">
                         <h4>GRADE 8</h4>
-                        <p>Grade 8 Representative 1</p>
-                        <p>Grade 8 Representative 2</p>
+                        <div class="rep-grid">
+                            <div class="rep-card">
+                                <img src="images/grade8-rep1.jpg" alt="Grade 8 Representative 1">
+                                <p>Grade 8 Representative 1</p>
+                            </div>
+                            <div class="rep-card">
+                                <img src="images/grade8-rep2.jpg" alt="Grade 8 Representative 2">
+                                <p>Grade 8 Representative 2</p>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="rep-grade">
                         <h4>GRADE 9</h4>
-                        <p>Grade 9 Representative 1</p>
-                        <p>Grade 9 Representative 2</p>
+                        <div class="rep-grid">
+                            <div class="rep-card">
+                                <img src="images/grade9-rep1.jpg" alt="Grade 9 Representative 1">
+                                <p>Grade 9 Representative 1</p>
+                            </div>
+                            <div class="rep-card">
+                                <img src="images/grade9-rep2.jpg" alt="Grade 9 Representative 2">
+                                <p>Grade 9 Representative 2</p>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="rep-grade">
                         <h4>GRADE 10</h4>
-                        <p>Grade 10 Representative 1</p>
-                        <p>Grade 10 Representative 2</p>
+                        <div class="rep-grid">
+                            <div class="rep-card">
+                                <img src="images/grade10-rep1.jpg" alt="Grade 10 Representative 1">
+                                <p>Grade 10 Representative 1</p>
+                            </div>
+                            <div class="rep-card">
+                                <img src="images/grade10-rep2.jpg" alt="Grade 10 Representative 2">
+                                <p>Grade 10 Representative 2</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
             </div>
 
-            <!-- MIDDLE BOX: selected officer profile -->
+            <!-- MIDDLE BOX: names and descriptions -->
             <div class="middle-panel">
 
-                <div class="profile pres">
-                    <div class="officer-photo">PRESIDENT PHOTO</div>
-                    <div class="officer-description">
-                        <h2>President's Name</h2>
-                        <h4>SSLG President</h4>
-                        <p>
-                            The President leads the organization,
-                            represents the student body, and oversees
-                            the different activities and projects of SSLG.
-                        </p>
-                    </div>
+                <div class="officer-description pres-description">
+                    <h2>President's Name</h2>
+                    <h4>SSLG President</h4>
+                    <p>
+                        The President leads the organization,
+                        represents the student body, and oversees
+                        the different activities and projects of SSLG.
+                    </p>
                 </div>
 
-                <div class="profile vp-internal-profile">
-                    <div class="officer-photo">INTERNAL VP PHOTO</div>
-                    <div class="officer-description">
-                        <h2>Internal VP's Name</h2>
-                        <h4>SSLG Internal Vice President</h4>
-                        <p>Add the Internal VP's description here.</p>
-                    </div>
+                <div class="officer-description vp-internal-description">
+                    <h2>Internal VP's Name</h2>
+                    <h4>SSLG Internal Vice President</h4>
+                    <p>Add the Internal VP's description here.</p>
                 </div>
 
-                <div class="profile vp-external-profile">
-                    <div class="officer-photo">EXTERNAL VP PHOTO</div>
-                    <div class="officer-description">
-                        <h2>External VP's Name</h2>
-                        <h4>SSLG External Vice President</h4>
-                        <p>Add the External VP's description here.</p>
-                    </div>
+                <div class="officer-description vp-external-description">
+                    <h2>External VP's Name</h2>
+                    <h4>SSLG External Vice President</h4>
+                    <p>Add the External VP's description here.</p>
                 </div>
 
-                <div class="profile sec">
-                    <div class="officer-photo">SECRETARY PHOTO</div>
-                    <div class="officer-description">
-                        <h2>Secretary's Name</h2>
-                        <h4>SSLG Secretary</h4>
-                        <p>
-                            The Secretary manages important documents,
-                            records meetings, and organizes the
-                            organization's records.
-                        </p>
-                    </div>
+                <div class="officer-description sec-description">
+                    <h2>Secretary's Name</h2>
+                    <h4>SSLG Secretary</h4>
+                    <p>
+                        The Secretary manages important documents,
+                        records meetings, and organizes the
+                        organization's records.
+                    </p>
                 </div>
 
-                <div class="profile treas">
-                    <div class="officer-photo">TREASURER PHOTO</div>
-                    <div class="officer-description">
-                        <h2>Treasurer's Name</h2>
-                        <h4>SSLG Treasurer</h4>
-                        <p>
-                            The Treasurer manages the organization's
-                            finances and keeps track of its budget
-                            and financial records.
-                        </p>
-                    </div>
+                <div class="officer-description treas-description">
+                    <h2>Treasurer's Name</h2>
+                    <h4>SSLG Treasurer</h4>
+                    <p>
+                        The Treasurer manages the organization's
+                        finances and keeps track of its budget
+                        and financial records.
+                    </p>
                 </div>
 
-                <div class="profile aud">
-                    <div class="officer-photo">AUDITOR PHOTO</div>
-                    <div class="officer-description">
-                        <h2>Auditor's Name</h2>
-                        <h4>SSLG Auditor</h4>
-                        <p>
-                            The Auditor checks financial records
-                            and promotes transparency and
-                            accountability.
-                        </p>
-                    </div>
+                <div class="officer-description aud-description">
+                    <h2>Auditor's Name</h2>
+                    <h4>SSLG Auditor</h4>
+                    <p>
+                        The Auditor checks financial records
+                        and promotes transparency and
+                        accountability.
+                    </p>
                 </div>
 
-                <div class="profile pio">
-                    <div class="officer-photo">PIO PHOTO</div>
-                    <div class="officer-description">
-                        <h2>PIO's Name</h2>
-                        <h4>Public Information Officer</h4>
-                        <p>
-                            The PIO shares announcements and
-                            important information with the
-                            students and school community.
-                        </p>
-                    </div>
+                <div class="officer-description pio-description">
+                    <h2>PIO's Name</h2>
+                    <h4>Public Information Officer</h4>
+                    <p>
+                        The PIO shares announcements and
+                        important information with the
+                        students and school community.
+                    </p>
                 </div>
 
-                <div class="profile po">
-                    <div class="officer-photo">PEACE OFFICER PHOTO</div>
-                    <div class="officer-description">
-                        <h2>Peace Officer's Name</h2>
-                        <h4>SSLG Peace Officer</h4>
-                        <p>
-                            The Peace Officer promotes discipline,
-                            cooperation, and a peaceful school
-                            environment.
-                        </p>
-                    </div>
+                <div class="officer-description po-description">
+                    <h2>Peace Officer's Name</h2>
+                    <h4>SSLG Peace Officer</h4>
+                    <p>
+                        The Peace Officer promotes discipline,
+                        cooperation, and a peaceful school
+                        environment.
+                    </p>
                 </div>
 
             </div>
 
-            <!-- RIGHT BOX: main officer buttons -->
+            <!-- RIGHT BOX: main officer buttons remain clickable -->
             <div class="officer-list">
                 <label for="pres">PRESIDENT</label>
                 <label for="vp">VICE PRESIDENT</label>
