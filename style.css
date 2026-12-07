@@ -114,355 +114,203 @@ body {
 }
 
 /* OFFICER PAGE LAYOUT */
-.officer-layout {
-    display: grid;
-    grid-template-columns: 280px minmax(260px, 1fr) 560px;
-    gap: 20px;
-    align-items: start;
+
+.officers-container {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
 }
 
-.officer-layout input {
-    display: none;
-}
-
-.left-panel,
-.middle-panel {
+.officers-content {
+    flex: 2.2;
     min-width: 0;
-    align-self: start;
 }
 
-/* Put the left box at the TOP/START, not vertically centered */
-.left-panel {
-    grid-column: 1;
-    grid-row: 1;
-}
-
-.middle-panel {
-    grid-column: 2;
-    grid-row: 1;
-}
-
-.officer-list {
-    grid-column: 3;
-    grid-row: 1;
+.officers-selector {
+    flex: 1;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-top: 5px;
 }
 
-/* Hide all selectable content first */
-.officer-photo,
-.officer-description,
-.vp-options,
-.representative-directory {
-    display: none;
-}
-
-/* Normal officers: photo stays in LEFT box */
-#pres:checked ~ .left-panel .pres-photo,
-#sec:checked ~ .left-panel .sec-photo,
-#treas:checked ~ .left-panel .treas-photo,
-#aud:checked ~ .left-panel .aud-photo,
-#pio:checked ~ .left-panel .pio-photo,
-#po:checked ~ .left-panel .po-photo {
-    display: flex;
-}
-
-/* Normal officers: name and description stay in MIDDLE box */
-#pres:checked ~ .middle-panel .pres-description,
-#sec:checked ~ .middle-panel .sec-description,
-#treas:checked ~ .middle-panel .treas-description,
-#aud:checked ~ .middle-panel .aud-description,
-#pio:checked ~ .middle-panel .pio-description,
-#po:checked ~ .middle-panel .po-description {
-    display: flex;
-}
-
-/* VICE PRESIDENT: click VP on the RIGHT to show choices on the LEFT */
-#vp:checked ~ .left-panel .vp-options {
-    display: block;
-}
-
-/* Choose Internal or External VP: show that VP's photo on the LEFT */
-#vp:checked ~ #vp-internal:checked ~ .left-panel .vp-internal-photo,
-#vp:checked ~ #vp-external:checked ~ .left-panel .vp-external-photo {
-    display: flex;
-}
-
-/* Choose Internal or External VP: show matching name/details in the MIDDLE */
-#vp:checked ~ #vp-internal:checked ~ .middle-panel .vp-internal-description,
-#vp:checked ~ #vp-external:checked ~ .middle-panel .vp-external-description {
-    display: flex;
-}
-
-/* REPRESENTATIVES: merge left + middle into one wide area */
-#rep:checked ~ .left-panel {
-    grid-column: 1 / 3;
-    width: 100%;
-}
-
-#rep:checked ~ .left-panel .representative-directory {
-    display: block;
-}
-
-#rep:checked ~ .middle-panel {
-    display: none;
-}
-
-/* Original photo box appearance, with real image support */
-.officer-photo {
-    height: 330px;
-    width: 100%;
-    background-color: #e6e8c9;
-    border: 2px solid #555;
-    border-radius: 15px;
-    overflow: hidden;
-    justify-content: center;
-    align-items: center;
+.officer-btn {
+    background-color: #f0f0d0;
     color: #580606;
+    border: none;
+    border-radius: 12px;
+    min-height: 75px;
     font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    padding: 10px;
 }
 
-.officer-photo img {
+.officer-btn:hover,
+.officer-btn.active {
+    background-color: #ffffff;
+    outline: 3px solid #9e1515;
+}
+
+/* HIDE UNSELECTED SECTIONS */
+
+.officer-section {
+    display: none;
+}
+
+.officer-section.active {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
-.officer-description {
-    background-color: white;
-    min-height: 290px;
-    padding: 25px;
+/* PROFILE LAYOUT */
+
+.profile-card {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    min-height: 310px;
+}
+
+.profile-photos {
+    background-color: #b6bd91;
     border-radius: 15px;
+    padding: 20px;
+    width: 34%;
+    display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
-    width: 100%;
-}
-
-.officer-description h2 {
-    color: #9e1515;
-    margin: 0 0 5px;
-}
-
-.officer-description h4 {
-    color: #580606;
-    margin: 5px 0 15px;
-}
-
-.officer-description p {
-    font-size: 14px;
-    line-height: 1.7;
-    color: #444;
-}
-
-/* Right-side officer buttons: same design as your original */
-.officer-list label {
-    height: 110px;
-    background-color: #e6e8c9;
-    border: 2px solid #555;
-    border-radius: 15px;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 8px;
-    color: #580606;
-    font-size: 12px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.officer-list label:hover {
-    transform: scale(1.05);
-    background-color: white;
-}
-
-#pres:checked ~ .officer-list label[for="pres"],
-#vp:checked ~ .officer-list label[for="vp"],
-#sec:checked ~ .officer-list label[for="sec"],
-#treas:checked ~ .officer-list label[for="treas"],
-#aud:checked ~ .officer-list label[for="aud"],
-#pio:checked ~ .officer-list label[for="pio"],
-#po:checked ~ .officer-list label[for="po"],
-#rep:checked ~ .officer-list label[for="rep"] {
-    background-color: white;
-    border: 3px solid #ffcccc;
-}
-
-/* VP choices in the left box */
-.vp-options h3,
-.representative-directory h3 {
-    color: white;
-    margin: 0 0 18px;
-}
-
-.vp-options label {
-    display: inline-block;
-    color: white;
-    cursor: pointer;
-    margin: 0 12px 12px 0;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.vp-options label:hover {
-    text-decoration: underline;
-}
-
-/* Representatives: eight photo cards in the merged area */
-.representative-directory {
-    width: 100%;
-    color: white;
-}
-
-.rep-grade {
-    margin: 0 0 24px;
-}
-
-.rep-grade h4 {
-    color: white;
-    margin: 0 0 12px;
-}
-
-.rep-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
+    z-index: 2;
+}
+
+.profile-photos img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 8px;
+}
+
+.profile-info {
+    background-color: #ffffff;
+    color: #333;
+    border-radius: 0 15px 15px 0;
+    padding: 25px 35px;
+    flex: 1;
+    margin: 25px 0 25px -5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.profile-info h2 {
+    color: #9e1515;
+    margin: 5px 0;
+    font-size: 23px;
+}
+
+.profile-info p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 8px 0 20px;
+}
+
+.profile-divider {
+    width: 65%;
+    height: 3px;
+    background-color: #9e1515;
+    border-radius: 5px;
+    margin-bottom: 12px;
+}
+
+/* SINGLE OFFICER */
+
+.single-profile {
+    min-height: 310px;
+}
+
+.single-profile .profile-photos {
+    width: 34%;
+}
+
+/* REPRESENTATIVES */
+
+.representatives-box {
+    background-color: #b6bd91;
+    border-radius: 15px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px 12px;
 }
 
 .rep-card {
-    background: white;
-    color: #580606;
-    border-radius: 12px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    text-align: center;
     min-width: 0;
 }
 
 .rep-card img {
-    width: 105px;
+    width: 100%;
     height: 105px;
     object-fit: cover;
-    border-radius: 9px;
-    border: 2px solid #e6e8c9;
-    flex-shrink: 0;
+    border: 4px solid #f0f0d0;
+    border-radius: 10px;
+    display: block;
+}
+
+.rep-card h3 {
+    font-size: 13px;
+    color: #580606;
+    margin: 8px 0 3px;
 }
 
 .rep-card p {
+    font-size: 11px;
     margin: 0;
-    font-size: 14px;
-    font-weight: bold;
+    color: #333;
 }
 
-/* Keep the rest of your site's original styles */
-.project-card {
-    background-color: white;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 18px;
-    color: #580606;
-}
+/* RESPONSIVE */
 
-.project-card h2 {
-    color: #9e1515;
-    margin-top: 0;
-}
-
-.project-card p {
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.about-content {
-    background-color: white;
-    border-radius: 12px;
-    padding: 25px;
-    color: #444;
-    line-height: 1.8;
-}
-
-.about-content h2 {
-    color: #9e1515;
-}
-
-/* Responsive layout */
-@media (max-width: 1100px) {
-    .officer-layout {
-        grid-template-columns: 220px minmax(220px, 1fr);
+@media (max-width: 750px) {
+    .officers-container {
+        flex-direction: column;
     }
 
-    .officer-list {
-        grid-column: 1 / -1;
-        grid-row: 2;
+    .officers-content,
+    .officers-selector {
+        width: 100%;
+        flex: auto;
     }
 
-    #rep:checked ~ .left-panel {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 650px) {
-    body {
-        margin: 10px;
+    .officers-selector {
+        grid-template-columns: repeat(3, 1fr);
     }
 
-    .banner {
-        height: 180px;
-        padding: 0 15px 35px;
+    .profile-card {
+        min-height: 250px;
     }
 
-    .banner h1 {
-        font-size: 20px;
+    .profile-photos {
+        width: 38%;
+        padding: 12px;
     }
 
-    .navbar {
-        flex-wrap: wrap;
-        padding: 10px;
+    .profile-photos img {
+        height: 100px;
     }
 
-    .nav-line {
-        display: none;
+    .profile-info {
+        padding: 15px;
     }
 
-    .officer-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .left-panel {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .middle-panel {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-    .officer-list {
-        grid-column: 1;
-        grid-row: 3;
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    #rep:checked ~ .left-panel {
-        grid-column: 1;
-    }
-
-    #rep:checked ~ .middle-panel {
-        display: none;
-    }
-
-    .rep-grid {
-        grid-template-columns: 1fr;
+    .representatives-box {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px 8px;
     }
 
     .rep-card img {
-        width: 90px;
-        height: 90px;
+        height: 75px;
     }
 }
+
