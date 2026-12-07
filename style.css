@@ -1,0 +1,419 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Verdana, sans-serif;
+    margin: 25px;
+}
+
+.banner {
+    width: 100%;
+    height: 250px;
+    background-image:
+        linear-gradient(to left, rgba(0,0,0,0) 30%, rgba(0,0,0,0.85) 100%),
+        url('banner.jpg');
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #111;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+
+    padding: 0 0 85px 50px;
+    border-radius: 15px 15px 0 0;
+}
+
+.banner h1 {
+    margin: 0 0 5px;
+}
+
+.banner p {
+    margin: 0;
+}
+
+.navbar {
+    background-color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar a {
+    background-color: #9e1515;
+    color: white;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.navbar a.active {
+    background-color: #580606;
+}
+
+.navbar a:hover {
+    background-color: #580606;
+}
+
+.nav-line {
+    flex-grow: 1;
+    height: 3px;
+    background-color: #9e1515;
+    margin-left: 15px;
+    border-radius: 2px;
+}
+
+.bodybox {
+    background: linear-gradient(#9e1515, #580606);
+    border-radius: 15px;
+    padding: 25px 30px;
+    margin-top: 20px;
+    min-height: 450px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.section-title span {
+    background-color: white;
+    color: #9e1515;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.section-line {
+    flex-grow: 1;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+}
+
+.update-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    color: #580606;
+}
+
+/* OFFICERS PAGE */
+.officer-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr) 560px;
+    gap: 20px;
+    align-items: start;
+}
+
+.officer-layout input {
+    display: none;
+}
+
+.left-panel,
+.middle-panel {
+    min-width: 0;
+}
+
+.left-panel {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.middle-panel {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.officer-list {
+    grid-column: 3;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Hide interactive content until its matching button is selected */
+.vp-options,
+.representative-directory,
+.profile {
+    display: none;
+}
+
+/* Default and regular officer profiles */
+#pres:checked ~ .middle-panel .profile.pres,
+#sec:checked ~ .middle-panel .profile.sec,
+#treas:checked ~ .middle-panel .profile.treas,
+#aud:checked ~ .middle-panel .profile.aud,
+#pio:checked ~ .middle-panel .profile.pio,
+#po:checked ~ .middle-panel .profile.po {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Vice President: choices appear on the left */
+#vp:checked ~ .left-panel .vp-options {
+    display: block;
+}
+
+/* VP profile appears in the middle only after choosing one */
+#vp-internal:checked ~ .middle-panel .vp-internal-profile,
+#vp-external:checked ~ .middle-panel .vp-external-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Representatives: left and middle become one wide panel */
+#rep:checked ~ .left-panel {
+    grid-column: 1 / 3;
+}
+
+#rep:checked ~ .left-panel .representative-directory {
+    display: block;
+}
+
+#rep:checked ~ .middle-panel {
+    display: none;
+}
+
+.officer-photo {
+    height: 330px;
+    width: 100%;
+    background-color: #e6e8c9;
+    border: 2px solid #555;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #580606;
+    font-weight: bold;
+}
+
+.officer-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.officer-description {
+    background-color: white;
+    min-height: 290px;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.officer-description h2 {
+    color: #9e1515;
+    margin: 0 0 5px;
+}
+
+.officer-description h4 {
+    color: #580606;
+    margin: 5px 0 15px;
+}
+
+.officer-description p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.officer-list label {
+    height: 110px;
+    background-color: #e6e8c9;
+    border: 2px solid #555;
+    border-radius: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8px;
+    color: #580606;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.officer-list label:hover {
+    transform: scale(1.05);
+    background-color: white;
+}
+
+#pres:checked ~ .officer-list label[for="pres"],
+#vp:checked ~ .officer-list label[for="vp"],
+#sec:checked ~ .officer-list label[for="sec"],
+#treas:checked ~ .officer-list label[for="treas"],
+#aud:checked ~ .officer-list label[for="aud"],
+#pio:checked ~ .officer-list label[for="pio"],
+#po:checked ~ .officer-list label[for="po"],
+#rep:checked ~ .officer-list label[for="rep"] {
+    background-color: white;
+    border: 3px solid #ffcccc;
+}
+
+.vp-options h3,
+.representative-directory h3 {
+    color: white;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.vp-options label {
+    display: inline-block;
+    color: white;
+    cursor: pointer;
+    margin: 0 8px 10px 0;
+    font-size: 14px;
+}
+
+.vp-options label:hover {
+    text-decoration: underline;
+}
+
+.rep-grade {
+    margin-bottom: 18px;
+    color: white;
+}
+
+.rep-grade h4 {
+    margin: 0 0 10px;
+}
+
+.rep-grade p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.project-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+    color: #580606;
+}
+
+.project-card h2 {
+    color: #9e1515;
+    margin-top: 0;
+}
+
+.project-card p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.about-content {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    color: #444;
+    line-height: 1.8;
+}
+
+.about-content h2 {
+    color: #9e1515;
+}
+
+@media (max-width: 1100px) {
+    .officer-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .officer-list {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    #rep:checked ~ .left-panel {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        margin: 10px;
+    }
+
+    .banner {
+        height: 180px;
+        padding: 0 15px 35px;
+    }
+
+    .banner h1 {
+        font-size: 20px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+
+    .nav-line {
+        display: none;
+    }
+
+    .officer-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .left-panel,
+    .middle-panel,
+    .officer-list {
+        grid-column: 1;
+    }
+
+    .middle-panel {
+        grid-row: 2;
+    }
+
+    .officer-list {
+        grid-row: 3;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #rep:checked ~ .left-panel {
+        grid-column: 1;
+    }
+
+    #rep:checked ~ .middle-panel {
+        display: none;
+    }
+
+    #pres:checked ~ .middle-panel .profile.pres,
+    #sec:checked ~ .middle-panel .profile.sec,
+    #treas:checked ~ .middle-panel .profile.treas,
+    #aud:checked ~ .middle-panel .profile.aud,
+    #pio:checked ~ .middle-panel .profile.pio,
+    #po:checked ~ .middle-panel .profile.po,
+    #vp-internal:checked ~ .middle-panel .vp-internal-profile,
+    #vp-external:checked ~ .middle-panel .vp-external-profile {
+        grid-template-columns: 1fr;
+    }
+}
